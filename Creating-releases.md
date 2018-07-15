@@ -40,8 +40,12 @@ The build submitted to CRAN does not contain vignettes which will be automatical
     `README.md` must be regenerated using `knitr::knit('README.Rmd')`
 
 3. Build the package using `devtools::build()` and submit it for testing on [win-builder](https://win-builder.r-project.org/upload.aspx) `R-oldrelease`, `R-release` and `R-devel`. An email will return the test report and potential errors, warnings and notes to address. On local machines (windows, OSX and linux) use the command `R CMD check --as-cran package.tar.gz` to run similar checks. Take note of the environments tested and potential `NOTE` (`ERROR` and `WARNING` will result in a failure) in [`cran-comments.md`](http://r-pkgs.had.co.nz/release.html#release-check).
+
 4. Build the package one last time and [submit to CRAN](https://cran.r-project.org/submit.html), add the cran-comments in the __Optional comment__ section.
+
 5. Commit to `master` changes made during the submission process (but not the changes to `README.Rmd`, and regenerate the vignettes), tag the latest commit with the same version number as the accepted CRAN version.
+
+6. Merge changes from `master` back to `develop`; in develop update the version number in DESCRIPTION to the next minor version, and reverse the `README.Rmd` links from `master` to `develop`.
 
 ***
 
