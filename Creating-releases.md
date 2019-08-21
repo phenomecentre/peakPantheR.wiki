@@ -1,12 +1,50 @@
 # Releasing peakPantheR
 
-* going from `develop` to `master`
-* releasing to [CRAN](https://CRAN.R-project.org/package=peakPantheR) from `master` 
+_Always make sure all the Bioconductor checks pass_
 
-## Before release
-Make sure the develop branch is up to date with the code to release, the version number is correct, and `devtools::check()` are passing.
+Commits to the default branch of the GitHub repository (`master`) trigger a new build which is added to the Bioconductor Git repository (and the nightly 'devel' builds). Release take place twice a year, in April and October approximately.
 
-## Going from `develop` to `master`
+In order to propagate to the Bioconductor Git repository, the version number must have been bumped. Therefore all commits to master must increase the version number by 1. Version numbering follows the [Bioconductor guidelines](https://bioconductor.org/developers/how-to/version-numbering/) `x.y.z` with `z` incremented by the authors.
+
+* mandatory pre-commit checks
+* Problem with Roxygen2 and indentation
+* going from `develop` to `master` (and bioconductor)
+
+## Code checks
+The following coding conventions and checks are mandated to submit to Bioconductor:
+* The [Bioconductor coding style](https://bioconductor.org/developers/how-to/coding-style/) must be respected, most notably:
+    * 4 spaces for indentation, no tabs
+    * no lines longer than 80 characters
+    * camelCaps variable names
+    * functions must not be longer than 50 lines
+* `R CMD check` must be successful (`devtools::check()` passing without Error, Warnings or Notes)
+* `BiocCheck` must be successful (`BiocCheck(package_dir, nlines=Inf)` passing without Error, Warnings or Notes)
+
+Continuous integration using [travis-ci](https://travis-ci.org/phenomecentre/peakPantheR) will ensure that R CMD check and BiocCheck pass.
+
+## Roxygen2 and indentation
+When regenerating the documentation (`devtools::document()`) part of the documentation is indented with 2 spaces instead of 4, resulting in an Error in BiocCheck. 
+
+All changes to the `man/....Rd` that are not expected must be discarded from the commit. This currently impacts:
+> man/peakPantheR_ROIStatistics.Rd\
+man/peakPantheR.Rd\
+man/getTargetFeatureStatistic.Rd\
+man/findTargetFeatures.Rd\
+man/annotationParamsDiagnostic-peakPantheRAnnotation-method.Rd\
+man/annotationDiagnosticPlots-peakPantheRAnnotation-method.Rd\
+man/resetAnnotation-peakPantheRAnnotation-method.Rd\
+man/plotEICDetectedPeakwidth.Rd\
+man/outputAnnotationResult-peakPantheRAnnotation-method.Rd\
+man/outputAnnotationParamsCSV-peakPantheRAnnotation-method.Rd\
+man/outputAnnotationDiagnostic-peakPantheRAnnotation-method.Rd\
+man/sub-peakPantheRAnnotation-ANY-ANY-ANY-method.Rd\
+man/saveSingleFileMultiEIC.Rd\
+man/peakPantheR_singleFileSearch.Rd\
+man/peakPantheR_plotPeakwidth.Rd\
+man/peakPantheRAnnotation.Rd\
+
+## From `develop` to `master` (and Bioconductor)
+Make sure the develop branch satisfies to the pre-commit checks and:
 1. Generate all vignettes in `inst/doc` using `devtools::build_vignettes()`
 2. In `develop`:
     
@@ -25,11 +63,9 @@ Make sure the develop branch is up to date with the code to release, the version
 3. Merge the `develop` branch in to `master`
 4. Back in `develop`, update the version number in `DESCRIPTION` to the next minor version, reverse the links change described in `2.` back to `develop`.
 
+***
 
-## Going from `master` to CRAN
-The build submitted to CRAN does not contain vignettes which will be automatically generated on the users machine. These changes are not commited to master in order to kkep a documentation accessible on Github.
-
-1. Remove the `inst/doc` folder and its content (vignettes)
+# To be confirmed - the published package requires relative paths for the documentation
 2. Change links in `README.Rmd` to relative paths from the package root folder:
     * 3 links to the Vignettes:
     > .../blob/_**master**_/inst/doc/getting-started.html _**->**_ ./inst/doc/getting-started.html\
@@ -38,53 +74,3 @@ The build submitted to CRAN does not contain vignettes which will be automatical
 		
     Leave `Travis` and `codecov` links pointing to the master branch.\
     `README.md` must be regenerated using `knitr::knit('README.Rmd')`
-
-3. Build the package using `devtools::build()` and submit it for testing on [win-builder](https://win-builder.r-project.org/upload.aspx) `R-oldrelease`, `R-release` and `R-devel`. An email will return the test report and potential errors, warnings and notes to address. On local machines (windows, OSX and linux) use the command `R CMD check --as-cran package.tar.gz` to run similar checks. Take note of the environments tested and potential `NOTE` (`ERROR` and `WARNING` will result in a failure) in [`cran-comments.md`](http://r-pkgs.had.co.nz/release.html#release-check).
-
-4. Build the package one last time and [submit to CRAN](https://cran.r-project.org/submit.html), add the cran-comments in the __Optional comment__ section.
-
-5. Commit to `master` changes made during the submission process (but not the changes to `README.Rmd`, and regenerate the vignettes), tag the latest commit with the same version number as the accepted CRAN version.
-
-6. Merge changes from `master` back to `develop`; in develop update the version number in DESCRIPTION to the next minor version, and reverse the `README.Rmd` links from `master` to `develop`.
-
-***
-
-### Control for dependencies and R versions
-Some suggested dependencies can be absent from the users machine, or the unstable `R-devel` version. In order to prevent unittests failing due to a missing dependency or unstable R version, some code can be deactivated as follow:
-
-* to skip a unittest based on R version, add `skip_if(getRversion() >= "3.6")` at the start of the unittest files. It can be required in the following tests until all `MSnbase` dependencies work with `R-devel`:
-    > test/testtthat/test_annotationDiagnosticMultiplot.R \
-    > test/testtthat/test_extractSignalRawData.R \
-    > test/testtthat/test_findTargetFeatures.R \
-    > test/testtthat/test_getTargetFeatureStatistic.R \
-    > test/testtthat/test_integrateFIR.R \
-    > test/testtthat/test_peakPantheR_loadAnnotationParamsCSV.R \
-    > test/testtthat/test_peakPantheR_parallelAnnotation.R \
-    > test/testtthat/test_peakPantheR_singleFileSearch.R \
-    > test/testtthat/test_peakPantheR_accessor-method.R \
-    > test/testtthat/test_peakPantheR_annotationDiagnosticPlots-method.R \
-    > test/testtthat/test_peakPantheR_annotationParamsDiagnostic-method.R \
-    > test/testtthat/test_peakPantheR_extract-method.R \
-    > test/testtthat/test_peakPantheR_outputAnnotationDiagnstic-method.R \
-    > test/testtthat/test_peakPantheR_outputAnnotationParamsCSV-method.R \
-    > test/testtthat/test_peakPantheR_outputAnnotationResult-method.R \
-    > test/testtthat/test_peakPantheR_resetAnnotation-method.R \
-    > test/testtthat/test_peakPantheR_validObject-method.R \
-
-* The same problem can be averted in the 3 vignettes by adding the following:
-    >` ```{r, echo = FALSE, include = FALSE} `\
-    >` if (getRversion() >= "3.6") { `\
-    >`   knitr::opts_chunk$set(eval = FALSE) `\
-    >` }`\
-    >` ``` `
-
-* To prevent the issue in example code that is run during CRAN submission, the following must be added at the start of the examples in the Roxygen2 documentation:
-    > ` #' @examples` \
-    > ` #' if(requireNamespace("faahKO") & getRversion()<"3.6"){ `
-
-  in the files:
-    > R/class_peakPantheRAnnotation.R \
-    > R/peakPantheR_parallelAnnotation.R \
-    > R/peakPantheR_singleFileSearch.R
-
-
