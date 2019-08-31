@@ -45,7 +45,7 @@ man/peakPantheR_plotPeakwidth.Rd\
 man/peakPantheRAnnotation.Rd\
 
 ## Update NEWS
-`inst/NEWS` must be updated with details of the latest version
+`inst/NEWS` must be updated with details of the latest version ([For more details see here](https://www.bioconductor.org/developers/package-guidelines/#news))
 
 ## From `develop` to `master` (and Bioconductor)
 Make sure the develop branch satisfies to the pre-commit checks and:
