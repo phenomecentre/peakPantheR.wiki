@@ -49,32 +49,22 @@ man/peakPantheRAnnotation.Rd\
 
 ## From `develop` to `master` (and Bioconductor)
 Make sure the develop branch satisfies to the pre-commit checks and:
-1. Generate all vignettes in `inst/doc` using `devtools::build_vignettes()`
-2. In `develop`:
-    
-    Links in `README.Rmd` must be updated to point to the `master` version:
-    * 3 links to the Vignettes: 
-    > .../blob/_**develop**_/inst/doc/getting-started.html _**->**_ .../blob/_**master**_/inst/doc/getting-started.html \
-    > .../blob/_**develop**_/inst/doc/real-time-annotation.html _**->**_ .../blob/_**master**_/inst/doc/real-time-annotation.html __**(x2)**__\
-    > .../blob/_**develop**_/inst/doc/parallel-annotation.html _**->**_ .../blob/_**master**_/inst/doc/parallel-annotation.html __**(x2)**__
+1. In `develop`:
+
+    Links in `README.md` must be updated to point to the `master` version:
     * Travis build status link:
     > .../travis-ci.org/phenomecentre/peakPantheR.svg?branch=_**master**_)
     * Codecov link:
     > .../codecov.io/gh/phenomecentre/peakPantheR/branch/_**master**_/graph/badge.svg)](.../codecov.io/gh/phenomecentre/peakPantheR/branch/_**master**_)
 
-    `README.md` must be regenerated using `knitr::knit('README.Rmd')`
-
+2. Update the [peakPantheR.github.io](https://github.com/phenomecentre/peakPantheR.github.io) page to reflect the current version using `pkgdown::build_site()`. If necessary, modify links pointing to the github.io page in `README.md`
 3. Merge the `develop` branch in to `master`
-4. Back in `develop`, update the version number in `DESCRIPTION` to the next minor version, reverse the links change described in `2.` back to `develop`.
+4. Back in `develop`, update the version number in `DESCRIPTION` to the next minor version `x.y.z+1`, reverse the links change described in `1.` back to `develop`. (optional)
 
-***
+## From `master` to Bioconductor `upstream\master`
+Once certain that `origin\master` passes continuous integration, push `origin\master` to `upstream\master` ([github to Bioc](https://bioconductor.org/developers/how-to/git/push-to-github-bioc/)); an increased version number is required to trigger tests on the Bioconductor side. The upstream branch to select [depends on the goal to achieve](https://bioconductor.org/developers/how-to/git/bug-fix-in-release-and-devel/):
+- for a fix to the current released version, work on the `RELEASE_X-Y` branch
+- for changes on the future version, work on the `master` branch
 
-# To be confirmed - the published package requires relative paths for the documentation
-2. Change links in `README.Rmd` to relative paths from the package root folder:
-    * 3 links to the Vignettes:
-    > .../blob/_**master**_/inst/doc/getting-started.html _**->**_ ./inst/doc/getting-started.html\
-    > .../blob/_**master**_/inst/doc/real-time-annotation.html _**->**_ ./inst/doc/real-time-annotation.html __**(x2)**__\
-    > .../blob/_**master**_/inst/doc/parallel-annotation.html _**->**_ ./inst/doc/parallel-annotation.html __**(x2)**__
-		
-    Leave `Travis` and `codecov` links pointing to the master branch.\
-    `README.md` must be regenerated using `knitr::knit('README.Rmd')`
+## Changes after Bioconductor releases
+After a release of a new Bioconductor version in April and October, pull changes from `upstream\master` and merge them in `master`, `develop` and the feature branches. Increment version numbers accordingly
