@@ -9,7 +9,7 @@ In order to propagate to the Bioconductor Git repository, the version number mus
 * mandatory pre-commit checks
 * Problem with Roxygen2 and indentation
 * Update NEWS
-* going from `develop` to `master` (and bioconductor)
+* going from `devel` (`origin`) to bioconductor (`upstream`)
 
 ## Code checks
 The following coding conventions and checks are mandated to submit to Bioconductor:
@@ -21,7 +21,7 @@ The following coding conventions and checks are mandated to submit to Bioconduct
 * `R CMD check` must be successful (`devtools::check()` passing without Error, Warnings or Notes)
 * `BiocCheck` must be successful (`BiocCheck(package_dir, nlines=Inf)` passing without Error, Warnings or Notes)
 
-Continuous integration using [travis-ci](https://travis-ci.org/phenomecentre/peakPantheR) will ensure that R CMD check and BiocCheck pass.
+Continuous integration using Github workflow will ensure that R CMD check and BiocCheck pass.
 
 ## Roxygen2 and indentation
 When regenerating the documentation (`devtools::document()`) part of the documentation is indented with 2 spaces instead of 4, resulting in an Error in BiocCheck. 
@@ -49,17 +49,10 @@ man/peakPantheRAnnotation.Rd\
 
 ## From `develop` to `master` (and Bioconductor)
 Make sure the develop branch satisfies to the pre-commit checks and:
-1. In `develop`:
-
-    Links in `README.md` must be updated to point to the `master` version:
-    * Travis build status link:
-    > .../travis-ci.org/phenomecentre/peakPantheR.svg?branch=_**master**_)
-    * Codecov link:
-    > .../codecov.io/gh/phenomecentre/peakPantheR/branch/_**master**_/graph/badge.svg)](.../codecov.io/gh/phenomecentre/peakPantheR/branch/_**master**_)
-
+1. In `devel`:
+    Links in `README.md` must be updated to point to the `devel` version:
 2. Update the [peakPantheR.github.io](https://github.com/phenomecentre/peakPantheR.github.io) page to reflect the current version using `pkgdown::build_site()`. If necessary, modify links pointing to the github.io page in `README.md`
-3. Merge the `develop` branch in to `master`
-4. Back in `develop`, update the version number in `DESCRIPTION` to the next minor version `x.y.z+1`, reverse the links change described in `1.` back to `develop`. (optional)
+3. Back in `develop`, update the version number in `DESCRIPTION` to the next minor version `x.y.z+1`, reverse the links change described in `1.` back to `develop`. (optional)
 
 ## From `master` to Bioconductor `upstream\master`
 Once certain that `origin\devel` passes continuous integration, push `origin\devel` to `upstream\devel` ([github to Bioc](https://bioconductor.org/developers/how-to/git/push-to-github-bioc/)); an increased version number is required to trigger tests on the Bioconductor side. The upstream branch to select [depends on the goal to achieve](https://bioconductor.org/developers/how-to/git/bug-fix-in-release-and-devel/):
