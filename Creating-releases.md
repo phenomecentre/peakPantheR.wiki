@@ -2,9 +2,9 @@
 
 _Always make sure all the Bioconductor checks pass_
 
-Commits to the default branch of the GitHub repository (`master`) trigger a new build which is added to the Bioconductor Git repository (and the nightly 'devel' builds). Release take place twice a year, in April and October approximately.
+Commits to the default branch of the GitHub repository (`devel`) trigger a new build which is added to the Bioconductor Git repository (and the nightly builds). Release take place twice a year, in April and October approximately. (see [update for default branch naming from master to devel](https://blog.bioconductor.org/posts/2023-03-01-transition-to-devel/))
 
-In order to propagate to the Bioconductor Git repository, the version number must have been bumped. Therefore all commits to master must increase the version number by 1 and `inst/NEWS` be updated with the relevant information. Version numbering follows the [Bioconductor guidelines](https://bioconductor.org/developers/how-to/version-numbering/) `x.y.z` with `z` incremented by the authors.
+In order to propagate to the Bioconductor Git repository, the version number must have been bumped. Therefore all commits to `devel` must increase the version number by 1 and `inst/NEWS` be updated with the relevant information. Version numbering follows the [Bioconductor guidelines](https://bioconductor.org/developers/how-to/version-numbering/) `x.y.z` with `z` incremented by the authors.
 
 * mandatory pre-commit checks
 * Problem with Roxygen2 and indentation
