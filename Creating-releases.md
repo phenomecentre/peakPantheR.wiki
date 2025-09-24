@@ -62,9 +62,9 @@ Make sure the develop branch satisfies to the pre-commit checks and:
 4. Back in `develop`, update the version number in `DESCRIPTION` to the next minor version `x.y.z+1`, reverse the links change described in `1.` back to `develop`. (optional)
 
 ## From `master` to Bioconductor `upstream\master`
-Once certain that `origin\master` passes continuous integration, push `origin\master` to `upstream\master` ([github to Bioc](https://bioconductor.org/developers/how-to/git/push-to-github-bioc/)); an increased version number is required to trigger tests on the Bioconductor side. The upstream branch to select [depends on the goal to achieve](https://bioconductor.org/developers/how-to/git/bug-fix-in-release-and-devel/):
+Once certain that `origin\devel` passes continuous integration, push `origin\devel` to `upstream\devel` ([github to Bioc](https://bioconductor.org/developers/how-to/git/push-to-github-bioc/)); an increased version number is required to trigger tests on the Bioconductor side. The upstream branch to select [depends on the goal to achieve](https://bioconductor.org/developers/how-to/git/bug-fix-in-release-and-devel/):
 - for a fix to the current released version, work on the `RELEASE_X-Y` branch
-- for changes on the future version, work on the `master` branch
+- for changes on the future version, work on the `devel` branch
 
 ## Changes after Bioconductor releases
-After a release of a new Bioconductor version in April and October, pull changes from `upstream\master` and merge them in `master`, `develop` and the feature branches. Increment version numbers accordingly
+After a release of a new Bioconductor version in April and October, pull changes from `upstream\devel` and merge them in `devel` and the feature branches. Increment version numbers accordingly
