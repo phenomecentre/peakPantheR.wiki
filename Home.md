@@ -1,3 +1,3 @@
 Welcome to the peakPantheR wiki!
 
-[[Updating from develop to master, releasing to Bioconductor|Creating-releases]]
+[[Updating from devel to releasing to Bioconductor|Creating-releases]]
